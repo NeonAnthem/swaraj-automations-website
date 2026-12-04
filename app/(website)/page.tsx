@@ -124,7 +124,7 @@ export default function Home() {
             autoPlay
             muted
             loop
-            className="absolute inset-0 w-full h-full object-cover object-left"
+            className="absolute inset-0 w-full h-full object-cover object-left max-sm:object-center"
             playsInline
             src="/assets/videos/hero.webm"
           />

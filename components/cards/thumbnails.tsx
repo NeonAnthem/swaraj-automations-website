@@ -198,6 +198,7 @@ export default function ThumbnailsCarousel({
                   <Image
                     src={asset.url}
                     alt={asset.alt}
+                    quality={100}
                     fill
                     sizes="(min-width: 1024px) 33vw, 100vw"
                     className="pointer-events-none select-none object-contain"

@@ -1,5 +1,6 @@
 import { MACHINES_LIST } from "@/data/static/machines";
 import { ISolution } from "@/data/static/solutions/solutions.types";
+import { getDefaultImage } from "@/utils/get-default-image";
 import Image from "next/image";
 import Link from "next/link";
 import { Button } from "../ui/button";
@@ -8,7 +9,9 @@ import CategorizedLandingPage from "./categorized-landing-page";
 
 function filterMachinesBySolution(solutionKey: string) {
   return MACHINES_LIST.filter((machine) =>
-    machine.solutions.some((machineSolution) => machineSolution === solutionKey),
+    machine.solutions.some(
+      (machineSolution) => machineSolution === solutionKey,
+    ),
   );
 }
 
@@ -28,6 +31,7 @@ export default function SolutionPageComponent({
     >
       <ItemCardGridWrapper>
         {machines.map((machine) => {
+          const defaultImage = getDefaultImage(machine.assets);
           return (
             <Link
               key={machine.key}
@@ -39,8 +43,8 @@ export default function SolutionPageComponent({
                 <div className="text-start">
                   <div className="relative rounded-sm overflow-hidden">
                     <Image
-                      src={machine.assets?.[0]?.url ?? ""}
-                      alt={machine.name}
+                      src={defaultImage?.url ?? ""}
+                      alt={defaultImage?.alt ?? ""}
                       width={640}
                       height={360}
                       className="w-full h-full max-h-58 object-cover object-center transition-transform duration-300 group-hover:scale-105 rounded-[inherit]"

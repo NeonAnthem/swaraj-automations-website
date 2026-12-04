@@ -16,7 +16,6 @@ export default function NavigationCTA() {
           <IconArrowUpRight />
         </Button>
       </Link>
-
       {/* End Secondary Navigation */}
 
       {/* Primary Navigation */}

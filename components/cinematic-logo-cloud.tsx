@@ -62,6 +62,7 @@ export function CinematicLogoCloud({
         </span>
       );
     }
+
     return (
       <Image
         src={`https://cdn.simpleicons.org/${client.slug}`}

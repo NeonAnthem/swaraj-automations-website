@@ -20,7 +20,8 @@ const NAVMENUS: INavbarItems[] = [
         contentType: "list",
         position: "a",
         span: 1,
-        heading: "Category A",
+        heading: "Our Machines",
+
         children: MACHINES_LIST.slice(0, 8).map((m) => ({
           label: m.name,
           href: `/machines/${toKebabCase(m.key)}`,
@@ -28,9 +29,13 @@ const NAVMENUS: INavbarItems[] = [
       },
       {
         contentType: "list",
-        heading: "Category B",
+        heading: "",
         position: "b",
         span: 1,
+        cta: {
+          label: "View all Machines",
+          href: "/machines",
+        },
         children: MACHINES_LIST.slice(8, 16).map((m) => ({
           label: m.name,
           href: `/machines/${toKebabCase(m.key)}`,
@@ -61,6 +66,7 @@ const NAVMENUS: INavbarItems[] = [
         contentType: "list",
         heading: "All Solutions",
         position: "b",
+
         span: 1,
         children: SOLUTIONS_LIST.slice(0, 8).map((solution) => ({
           label: solution.title,
@@ -71,6 +77,10 @@ const NAVMENUS: INavbarItems[] = [
         contentType: "list",
         heading: "",
         position: "b",
+        cta: {
+          label: "View all solutions",
+          href: "/solutions",
+        },
         span: 1,
         children: SOLUTIONS_LIST.slice(8, 16).map((solution) => ({
           label: solution.title,

@@ -1,6 +1,5 @@
 import { ContactCard } from "@/components/cards/contact-card";
 import WelcomeBanner from "@/components/cards/welcome-card";
-import TransparentNavigation from "@/components/features/navigation/hooks/use-transparent-navigation";
 import { Section } from "@/components/features/section/element.section";
 import { SectionContent } from "@/components/features/section/index.section";
 import { ContactInquiryForm } from "@/components/forms/contact-inquiry-form";
@@ -9,7 +8,6 @@ import { IconMail, IconMapPin, IconPhone } from "@tabler/icons-react";
 export default function ContactPage() {
   return (
     <>
-      <TransparentNavigation />
       <Section
         className={"relative min-h-[80vh] flex items-center justify-center"}
       >

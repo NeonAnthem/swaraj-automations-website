@@ -298,6 +298,7 @@ const KNEE_TYPE_GUN_DRILLING_MACHINE: IMachine = {
     {
       type: "image",
       url: "/assets/machines/GDM_KT_1.webp",
+      isFeatured: true,
       alt: "Micro Gun Drilling machine Knee type",
     },
     {
@@ -685,6 +686,11 @@ const PELLET_DIE_GUN_DRILLING_MACHINE: IMachine = {
     {
       type: "image",
       url: "/assets/machines/PD_GD_8.webp",
+      alt: "Pellet Die Gun Drilling Machine",
+    },
+    {
+      type: "image",
+      url: "/assets/machines/PD_GD_9.jpeg",
       alt: "Pellet Die Gun Drilling Machine",
     },
     {

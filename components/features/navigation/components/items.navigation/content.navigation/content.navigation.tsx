@@ -5,11 +5,13 @@ import {
   INavbarContentList,
   INavbarItems,
 } from "@/components/features/navigation/types/navbar.types";
+import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 import { NavigationMenu } from "@base-ui/react";
 import { IconArrowUpRight } from "@tabler/icons-react";
 import { motion, stagger, type Variants } from "motion/react";
 import Image from "next/image";
+import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { PropsWithChildren, useState } from "react";
 import { useNavigationStore } from "../../../providers/navigation.store.provider";
@@ -18,7 +20,7 @@ import { NewsBlock } from "./components/news-block.navigation";
 
 function NavigationContent({ child }: { child: INavbarItems["child"] }) {
   return (
-    <NavigationMenu.Content className={cn("w-screen h-[50vh]")}>
+    <NavigationMenu.Content className={cn("w-screen min-h-[50vh]")}>
       {/* Content Children */}
 
       <NavigationWrapper>
@@ -126,6 +128,10 @@ function NavigationContentBlockTitle({ heading }: { heading: string }) {
 }
 
 function NavigationContentBlockList({ ...block }: INavbarContentList) {
+  const setActiveChildId = useNavigationStore(
+    (s) => s._system.setActiveChildId,
+  );
+
   /**
    * The list itself never moves — it only holds the clock. `delayChildren`
    * hands each ListItem its own offset, so the reveal reads as one gesture
@@ -154,6 +160,24 @@ function NavigationContentBlockList({ ...block }: INavbarContentList) {
           return <ListItem {...navItem} key={index} />;
         })}
       </motion.div>
+      {block.cta ? (
+        <div className="w-full pt-4">
+          <Button
+            variant={"default"}
+            nativeButton={false}
+            className={"text-black! [&>svg]:text-black"}
+            render={
+              <Link
+                href={block.cta.href ?? ""}
+                onNavigate={() => setActiveChildId(null)}
+              >
+                {block.cta.label}
+                <IconArrowUpRight className="stroke-black!" />
+              </Link>
+            }
+          />
+        </div>
+      ) : null}
     </div>
   );
 }
