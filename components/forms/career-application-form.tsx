@@ -1,7 +1,5 @@
 "use client";
 
-import { useForm } from "@tanstack/react-form";
-import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Field } from "@/components/ui/field";
 import { Input } from "@/components/ui/input";
@@ -12,6 +10,9 @@ import {
   RESUME_CONTENT_TYPES,
   type CareerApplicationData,
 } from "@/utils/career-application";
+import { IconLoader2 } from "@tabler/icons-react";
+import { useForm } from "@tanstack/react-form";
+import { useState } from "react";
 
 type CareerFormValues = CareerApplicationData & {
   resume: File | null;
@@ -309,6 +310,7 @@ export function CareerApplicationForm() {
       <form.Subscribe selector={(state) => state.isSubmitting}>
         {(isSubmitting) => (
           <Button className="w-full" type="submit" disabled={isSubmitting}>
+            {isSubmitting ? <IconLoader2 className="animate-spin" /> : null}
             {isSubmitting ? "Submitting…" : "Submit"}
           </Button>
         )}

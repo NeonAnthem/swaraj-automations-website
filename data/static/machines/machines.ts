@@ -12,6 +12,11 @@ const DRILLING_REAMING_MACHINE: IMachine = {
   industries: [],
   assets: [
     {
+      type: "video",
+      url: "/assets/machines/DRM_3.webm",
+      alt: "Drilling/Reaming Machine",
+    },
+    {
       type: "image",
       url: "/assets/machines/DRM_1.webp",
       alt: "Drilling/Reaming Machine",
@@ -19,11 +24,6 @@ const DRILLING_REAMING_MACHINE: IMachine = {
     {
       type: "image",
       url: "/assets/machines/DRM_2.webp",
-      alt: "Drilling/Reaming Machine",
-    },
-    {
-      type: "video",
-      url: "/assets/machines/DRM_3.webm",
       alt: "Drilling/Reaming Machine",
     },
   ],
@@ -77,11 +77,6 @@ const MICRO_GUN_DRILLING_MACHINE: IMachine = {
   category: "Gun Drilling Machines",
   assets: [
     {
-      type: "image",
-      url: "/assets/machines/GDM_M_2.webp",
-      alt: "Micro Gun Drilling machine",
-    },
-    {
       type: "youtube",
       url: "https://www.youtube.com/embed/tm8GCjhXScE",
       alt: "Micro Gun Drilling machine",
@@ -95,6 +90,11 @@ const MICRO_GUN_DRILLING_MACHINE: IMachine = {
     {
       type: "video",
       url: "/assets/machines/GDM_M_3.webm",
+      alt: "Micro Gun Drilling machine",
+    },
+    {
+      type: "image",
+      url: "/assets/machines/GDM_M_2.webp",
       alt: "Micro Gun Drilling machine",
     },
     {
@@ -179,14 +179,14 @@ const SINGLE_AXIS_GUN_DRILLING_MACHINE: IMachine = {
   ],
   assets: [
     {
-      type: "image",
-      url: "/assets/machines/GDM_NR_1.webp",
-      alt: "Single Axis Gun Drilling machine",
-    },
-    {
       type: "youtube",
       url: "https://www.youtube.com/embed/nbsU0v_BU04",
       alt: "Single Axis Gun Drilling Machine",
+    },
+    {
+      type: "image",
+      url: "/assets/machines/GDM_NR_1.webp",
+      alt: "Single Axis Gun Drilling machine",
     },
     {
       type: "image",
@@ -375,13 +375,13 @@ const MULTI_SPINDLE_GUN_DRILLING_MACHINE: IMachine = {
   ],
   assets: [
     {
-      type: "image",
-      url: "/assets/machines/GDM_MS_1.webp",
+      type: "youtube",
+      url: "https://www.youtube.com/embed/UwujHcN4kCw",
       alt: "Multi Spindle Gun Drilling machine",
     },
     {
-      type: "youtube",
-      url: "https://www.youtube.com/embed/UwujHcN4kCw",
+      type: "image",
+      url: "/assets/machines/GDM_MS_1.webp",
       alt: "Multi Spindle Gun Drilling machine",
     },
     {
@@ -504,12 +504,12 @@ const GAS_CYLINDER_HMC_MACHINE: IMachine = {
     "Complete gas cylinder neck machining on a Horizontal Machining Center.",
   applications: GAS_CYLINDER_APPLICATIONS,
   assets: [
-    ...HMC_ASSETS,
     {
       type: "youtube",
       url: "https://www.youtube.com/embed/ApWrepox1uY",
       alt: "HMC type complete machine",
     },
+    ...HMC_ASSETS,
   ],
   solutions: ["gas_cylinder_neck_machining"],
   industries: [],
@@ -834,13 +834,13 @@ const DEEP_DRILLING_MACHINE_FOR_PELLET_DIE: IMachine = {
   industries: [],
   assets: [
     {
-      type: "image",
-      url: "/assets/machines/ODDM_1.webp",
+      type: "video",
+      url: "/assets/machines/ODDM_2.webm",
       alt: "Deep Drilling Machine for pellet die",
     },
     {
-      type: "video",
-      url: "/assets/machines/ODDM_2.webm",
+      type: "image",
+      url: "/assets/machines/ODDM_1.webp",
       alt: "Deep Drilling Machine for pellet die",
     },
     {
@@ -1045,6 +1045,6 @@ export const MACHINES_MAP = {
   pellet_die_gun_drilling_machine: PELLET_DIE_GUN_DRILLING_MACHINE,
   countersinking_machine_for_pellet_die: COUNTERSINKING_MACHINE_FOR_PELLET_DIE,
   deep_drilling_machine_for_pellet_die: DEEP_DRILLING_MACHINE_FOR_PELLET_DIE,
-  gantry_and_plano_machine: GANTRY_AND_PLANO_MACHINE,
+  // gantry_and_plano_machine: GANTRY_AND_PLANO_MACHINE,
   special_purpose_machine: SPECIAL_PURPOSE_MACHINE,
 };

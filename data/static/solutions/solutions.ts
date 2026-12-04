@@ -99,7 +99,7 @@ const PRECISION_ENGINEERING: ISolution = {
   key: "precision_engineering",
   title: "Precision Engineering",
   href: "#",
-  image: `${IMAGE_PATH}/precision-engineering.webp`,
+  image: `${IMAGE_PATH}/gears.webp`,
 };
 
 const GENERAL_ENGINEERING: ISolution = {

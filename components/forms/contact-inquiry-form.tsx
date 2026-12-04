@@ -1,11 +1,12 @@
 "use client";
 
-import { useForm } from "@tanstack/react-form";
-import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
+import { IconLoader2 } from "@tabler/icons-react";
+import { useForm } from "@tanstack/react-form";
+import { useState } from "react";
 
 type ContactFormValues = {
   name: string;
@@ -249,6 +250,7 @@ export function ContactInquiryForm() {
       <form.Subscribe selector={(state) => state.isSubmitting}>
         {(isSubmitting) => (
           <Button className="w-full" type="submit" disabled={isSubmitting}>
+            {isSubmitting ? <IconLoader2 className="animate-spin" /> : null}
             {isSubmitting ? "Submitting…" : "Submit"}
           </Button>
         )}

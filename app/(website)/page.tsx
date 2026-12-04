@@ -1,9 +1,6 @@
 import MetricsSection from "@/components/cards/metrics-section";
 import { ProductSlider } from "@/components/cards/product.slider";
-import {
-  IShowcaseSliderItem,
-  ShowcaseSlider,
-} from "@/components/cards/showcase.slider";
+import { ShowcaseSlider } from "@/components/cards/showcase.slider";
 import Timeline from "@/components/cards/timeline";
 import { CinematicLogoCloud } from "@/components/cinematic-logo-cloud";
 import TransparentNavigation from "@/components/features/navigation/hooks/use-transparent-navigation";
@@ -16,104 +13,12 @@ import {
 } from "@/components/features/section/index.section";
 import { Button } from "@/components/ui/button";
 import { MACHINES_LIST } from "@/data/static/machines";
+import { SOLUTIONS_LIST } from "@/data/static/solutions";
 import { toKebabCase } from "@/utils/case-converter";
 import { getDefaultImage } from "@/utils/get-default-image";
 import Link from "next/link";
 
 export default function Home() {
-  const demoIndustries: IShowcaseSliderItem[] = [
-    {
-      id: "cta",
-      image: "",
-      type: "cta",
-      title: "Talk to us on how we can help your business",
-      description:
-        "Reach out to us for inquiries, quotes, or any assistance you may need.",
-      href: "#",
-    },
-    {
-      id: "hydraulic-valves-connectors",
-      title: "Hydraulic Valves, Connectors",
-      description:
-        "Precision-machined hydraulic valves and connectors engineered for reliable, high-pressure performance.",
-      href: "#",
-      image: "/assets/solutions/hydro.webp",
-    },
-    {
-      id: "food-processing-pellet-dies",
-      title: "Food Processing & Pellet Dies",
-      description:
-        "Durable pellet dies and food processing components built to withstand demanding production environments.",
-      href: "#",
-      image: "/assets/solutions/food.webp",
-    },
-    {
-      id: "gear-manufacturers",
-      title: "Gear Manufacturers",
-      description:
-        "Tight-tolerance components supporting gear manufacturers with consistent, repeatable precision.",
-      href: "#",
-      image: "/assets/solutions/general-engineering.webp",
-    },
-    {
-      id: "healthcare",
-      title: "Implants and Instruments",
-      description:
-        "Precision parts manufactured to strict quality standards for critical healthcare applications.",
-      href: "#",
-
-      image: "/assets/solutions/healthcare.webp",
-    },
-    {
-      id: "general-engineering",
-      title: "General Engineering",
-      description:
-        "Versatile machining solutions supporting a wide range of general engineering projects.",
-      href: "#",
-      image: "/assets/solutions/precision-engineering.webp",
-    },
-    {
-      id: "machinery-and-fixtures",
-      title: "Machinery and Fixtures",
-      description:
-        "Custom fixtures and machinery components designed for durability and precise fit.",
-      href: "#",
-      image: "/assets/solutions/mach.webp",
-    },
-    {
-      id: "automotive",
-      title: "Automotive",
-      description:
-        "High-precision automotive components manufactured to meet rigorous industry standards.",
-      href: "#",
-      image: "/assets/solutions/automotive.webp",
-    },
-    {
-      id: "pneumatics",
-      title: "Pneumatics",
-      description:
-        "Precision pneumatic components engineered for consistent, leak-free performance.",
-      href: "#",
-      image: "/assets/solutions/pen.webp",
-    },
-    {
-      id: "mechanical-industry",
-      title: "Mechanical Industry",
-      description:
-        "Reliable mechanical components manufactured to exacting tolerances for diverse industrial needs.",
-      href: "#",
-      image: "/assets/solutions/mechanical.webp",
-    },
-    {
-      id: "instrumentation",
-      title: "Instrumentation",
-      description:
-        "Precision-engineered parts for instrumentation applications requiring exceptional accuracy.",
-      href: "#",
-      image: "/assets/solutions/instrument.webp",
-    },
-  ];
-
   return (
     <>
       <TransparentNavigation />
@@ -192,10 +97,10 @@ export default function Home() {
                 name: "Meta Forge Engineering",
                 logo: "/assets/clients/meta-forge-engineering.webp",
               },
-              {
-                name: "JAL Precision",
-                logo: "/assets/clients/jal-precision.webp",
-              },
+              // {
+              //   name: "JAL Precision",
+              //   logo: "/assets/clients/jal-precision.webp",
+              // },
               {
                 name: "Thermax",
                 logo: "/assets/clients/thermax.webp",
@@ -232,10 +137,6 @@ export default function Home() {
                 name: "Pradip Polyfils",
                 logo: "/assets/clients/pradip-polyfils.webp",
               },
-              {
-                name: "Kirloskar Pneumatic Company Limited",
-                logo: "/assets/clients/kirloskar-pneumatic-company-limited.webp",
-              },
             ]}
           />
         </SectionContent>
@@ -255,7 +156,30 @@ export default function Home() {
         </SectionHeader>
 
         {/*  */}
-        <ShowcaseSlider items={demoIndustries} loop={true} />
+        <ShowcaseSlider
+          items={[
+            {
+              id: "cta",
+              image: "",
+              type: "cta",
+              title: "Talk to us on how we can help your business",
+              description:
+                "Reach out to us for inquiries, quotes, or any assistance you may need.",
+              href: "#",
+            },
+
+            ...SOLUTIONS_LIST.map((solution) => {
+              return {
+                id: solution.key,
+                title: solution.title,
+                href: `/solutions/${toKebabCase(solution.key)}`,
+                description: "",
+                image: solution.image,
+              };
+            }),
+          ]}
+          loop={true}
+        />
         {/*  */}
       </Section>
       {/* end Industries We Serve */}

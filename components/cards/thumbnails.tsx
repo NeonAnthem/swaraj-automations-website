@@ -96,14 +96,31 @@ function Thumbnails({ assets, index, setIndex }: IThumbnailsProps) {
                 i === index ? "opacity-100" : "opacity-60 hover:opacity-100"
               }`}
             >
-              <Image
-                src={getThumbnailUrl(asset)}
-                alt={asset.alt}
-                fill
-                sizes={`${FULL_WIDTH_PX}px`}
-                className="pointer-events-none select-none object-cover"
-                draggable={false}
-              />
+              {asset.type === "video" && !asset.thumbnailUrl ? (
+                <video
+                  src={asset.url}
+                  muted
+                  playsInline
+                  preload="metadata"
+                  onLoadedMetadata={(event) => {
+                    const video = event.currentTarget;
+                    if (video.duration > 0) {
+                      video.currentTime = Math.min(1, video.duration / 2);
+                    }
+                  }}
+                  aria-hidden="true"
+                  className="pointer-events-none h-full w-full select-none object-cover"
+                />
+              ) : (
+                <Image
+                  src={getThumbnailUrl(asset)}
+                  alt={asset.alt}
+                  fill
+                  sizes={`${FULL_WIDTH_PX}px`}
+                  className="pointer-events-none select-none object-cover"
+                  draggable={false}
+                />
+              )}
               {/* Play Icon Overlay for Videos */}
               {isVideo && (
                 <div className="absolute inset-0 flex items-center justify-center bg-black/20">
@@ -138,16 +155,23 @@ export default function ThumbnailsCarousel({
   const x = useMotionValue(0);
 
   useEffect(() => {
-    if (!isDragging && containerRef.current) {
-      const containerWidth = containerRef.current.offsetWidth || 1;
-      const targetX = -index * containerWidth;
+    if (isDragging || !containerRef.current) return;
 
-      animate(x, targetX, {
+    const container = containerRef.current;
+    const alignToActiveAsset = () => {
+      const containerWidth = container.clientWidth || 1;
+      animate(x, -index * containerWidth, {
         type: "spring",
         stiffness: 300,
         damping: 30,
       });
-    }
+    };
+
+    alignToActiveAsset();
+    const resizeObserver = new ResizeObserver(alignToActiveAsset);
+    resizeObserver.observe(container);
+
+    return () => resizeObserver.disconnect();
   }, [index, x, isDragging]);
 
   if (assets.length === 0) return null;
@@ -168,7 +192,7 @@ export default function ThumbnailsCarousel({
             onDragStart={() => setIsDragging(true)}
             onDragEnd={(e, info) => {
               setIsDragging(false);
-              const containerWidth = containerRef.current?.offsetWidth || 1;
+              const containerWidth = containerRef.current?.clientWidth || 1;
               const offset = info.offset.x;
               const velocity = info.velocity.x;
 
