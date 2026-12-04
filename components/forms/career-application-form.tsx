@@ -122,7 +122,7 @@ export function CareerApplicationForm() {
       body.set("resume", value.resume, value.resume.name);
 
       try {
-        const response = await fetch("/api/careers", {
+        const response = await fetch("/api/careers.php", {
           method: "POST",
           body,
         });
