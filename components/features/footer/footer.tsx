@@ -6,7 +6,6 @@ import {
 } from "@/data/static/footer.data";
 import { SOCIALTOKENS } from "@/data/tokens/socials.token";
 import { cn } from "@/lib/utils";
-import { cacheLifeFor } from "@/utils/cache-profile";
 import {
   IconBrandGoogleFilled,
   IconBrandInstagramFilled,
@@ -54,8 +53,6 @@ const socials: {
  * making every page dynamic.
  */
 async function CopyrightYear() {
-  "use cache";
-  cacheLifeFor("days");
   return <>{new Date().getFullYear()}</>;
 }
 

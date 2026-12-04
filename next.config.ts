@@ -2,9 +2,11 @@ import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
   /* config options here */
-  cacheComponents: true,
+  output: "export",
+  trailingSlash: true,
   images: {
     qualities: [75, 100],
+    unoptimized: true,
     remotePatterns: [
       {
         protocol: "https",

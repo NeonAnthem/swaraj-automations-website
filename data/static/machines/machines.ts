@@ -891,7 +891,12 @@ const SPECIAL_PURPOSE_MACHINE: IMachine = {
   description:
     "To suit the high end production needs, Swaraj Automation indigenously designs Special Purpose machines for components that have mass production. These machine are a combination of automatic job clamping, autoloaders and unloaders, limit switches, sensors, logic controls, rotary tables, etc. For customers efficient and easy to use purpose the machines are very much customizable. Our SPM's are suitable for components which have operations like facing, milling, turning, boring, chamfer, spot facing, thread milling, tapping, reaming. Our team of designers design the fixtures, special tooling and help the machine to give best performance.",
   operationsPerformed: [],
-  applications: ["Mass production Components for Metal Cutting Operations"],
+  applications: [
+    "Mass production Components for Metal Cutting Operations",
+    "Oil seal Manufacturering CNC machine with auto programming",
+    "Gantry & Plano milling Machines",
+    "Rotary indexing SPM’s for Mass production",
+  ],
   solutions: ["mass_production_components", "automotive_shafts"],
   industries: [],
   assets: [

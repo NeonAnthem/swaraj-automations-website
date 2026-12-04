@@ -5,8 +5,6 @@ import { slugToSnakeCase, toKebabCase } from "@/utils/case-converter";
 import { Metadata } from "next";
 import { notFound } from "next/navigation";
 
-export const instant = false;
-
 /**
  * Props for the Next.js page component representing a machine based on its slug.
  */
