@@ -690,11 +690,6 @@ const PELLET_DIE_GUN_DRILLING_MACHINE: IMachine = {
     },
     {
       type: "image",
-      url: "/assets/machines/PD_GD_9.jpeg",
-      alt: "Pellet Die Gun Drilling Machine",
-    },
-    {
-      type: "image",
       url: "/assets/machines/PD_GD_9.webp",
       alt: "Pellet Die Gun Drilling Machine",
     },
