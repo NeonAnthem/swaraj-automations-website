@@ -164,8 +164,9 @@ function NavigationContentBlockList({ ...block }: INavbarContentList) {
         <div className="w-full pt-4">
           <Button
             variant={"default"}
+            size={"lg"}
             nativeButton={false}
-            className={"text-black! [&>svg]:text-black"}
+            className={"text-black! [&>svg]:text-black text-lg"}
             render={
               <Link
                 href={block.cta.href ?? ""}

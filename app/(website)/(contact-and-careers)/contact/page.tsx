@@ -30,7 +30,7 @@ export default function ContactPage() {
               {
                 icon: IconPhone,
                 label: "Phone",
-                value: "+91 (808)-701-6320",
+                value: "+91 80870 16320",
               },
               {
                 icon: IconMapPin,

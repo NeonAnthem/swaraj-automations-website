@@ -2,9 +2,10 @@ import {
   INavbarContent,
   INavbarItems,
 } from "@/components/features/navigation/types/navbar.types";
+import { Button } from "@/components/ui/button";
 import { sortByPosition } from "@/lib/positioner";
 import { cn } from "@/lib/utils";
-import { IconChevronDown } from "@tabler/icons-react";
+import { IconArrowUpRight, IconChevronDown } from "@tabler/icons-react";
 import Link from "next/link";
 import { useMemo } from "react";
 
@@ -91,6 +92,29 @@ function MobileNavigationAccordion({
                 </Link>
               ))}
             </div>
+            {/* List Cta */}
+            <div>
+              {section.cta ? (
+                <div className="w-full pt-4">
+                  <Button
+                    variant={"default"}
+                    size={"lg"}
+                    nativeButton={false}
+                    className={"text-black! [&>svg]:text-black text-md"}
+                    render={
+                      <Link
+                        href={section.cta.href ?? ""}
+                        onNavigate={() => onClose()}
+                      >
+                        {section.cta.label}
+                        <IconArrowUpRight className="stroke-black!" />
+                      </Link>
+                    }
+                  />
+                </div>
+              ) : null}
+            </div>
+            {/* end List Cta */}
           </div>
         ))}
       </div>

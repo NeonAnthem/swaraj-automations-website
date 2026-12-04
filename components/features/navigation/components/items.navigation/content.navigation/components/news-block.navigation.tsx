@@ -22,7 +22,7 @@ export function NewsBlock() {
 
   // const news = use();
   return (
-    <div className="flex flex-col cols-span-1 p-2 h-full sm:-m-4">
+    <div className="flex flex-col cols-span-1 p-2 h-full sm:-m-4 mb-6!">
       {/* Title */}
       {/* <NavigationContentBlockTitle heading={"Featured"} /> */}
       {/* end Title */}

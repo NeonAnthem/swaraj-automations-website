@@ -50,7 +50,7 @@ export function ContactCard({
           <p className="text-muted-foreground max-w-xl text-sm md:text-base lg:text-lg">
             {description}
           </p>
-          <div className="grid gap-4 grid-cols-1 md:grid-cols-2 lg:grid-cols-3">
+          <div className="max-sm:flex max-sm:flex-wrap md:grid gap-4 md:grid-cols-2 lg:grid-cols-3">
             {contactInfo?.map((info, index) => (
               <ContactInfo key={index} {...info} />
             ))}
